@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מילון ספרדי–עברי · ספרדית למתחילים</title>
+<meta name="description" content="מילון ספרדי–עברי מקיף: 1,200+ מילים בספרדית עם תרגום לעברית, מסודרות לפי האלפבית ועם חיפוש מהיר.">
+<link rel="icon" type="image/webp" href="img/Spanish%20for%20beginners-logo.webp">
+<link rel="apple-touch-icon" href="img/Spanish%20for%20beginners-logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<div id="site-topbar"></div>
+<div id="site-header"></div>
+
+<main>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs">
+      <a href="index.html">בית</a> · מילון
+    </div>
+    <h1>מילון — <span class="es">Diccionario español–hebreo</span></h1>
+    <p class="lead">
+      בדף זה תוכלו למצוא תרגומים ל-<strong id="totalCount">1,200+</strong> מילים בספרדית.
+      חיפוש מהיר, ניווט לפי אות, וכל המילון בעמוד אחד.
+      לאות <span class="es" style="color:var(--red);font-weight:600">rr</span>
+      אין רשימת מילים — אין מילים שמתחילות באות זו.
+    </p>
+  </div>
+</section>
+
+<div class="dict-toolbar">
+  <div class="container">
+    <div class="dict-search">
+      <input type="search" id="dictSearch" placeholder="חיפוש במילון — בספרדית או בעברית..." autocomplete="off">
+    </div>
+    <div class="dict-letters" id="dictLetters"></div>
+  </div>
+</div>
+
+<section style="padding-top:0">
+  <div class="container">
+    <div id="dictContent"></div>
+    <div class="no-results" id="noResults" style="display:none">
+      <h3>לא נמצאו תוצאות</h3>
+      <p>נסו לחפש מילה אחרת או בדקו את האיות.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/site.js"></script>
+<script src="assets/dictionary.js"></script>
+<script>
+SfaraditSite.mount({ active: 'dictionary' });
+
+const LETTER_ORDER = ['a','b','c','ch','d','e','f','g','h','i','j','k','l','ll','m','n','n2','o','p','q','r','rr','s','t','u','v','w','x','y','z'];
+const LETTER_LABEL = { n2:'ñ' };
+
+let DICT = window.DICTIONARY || {};
+let total = 0;
+
+function load(){
+  total = Object.values(DICT).reduce((s,a)=>s+a.length, 0);
+  document.getElementById('totalCount').textContent = total.toLocaleString('he-IL');
+  renderLetterNav();
+  renderAll();
+}
+
+function renderLetterNav(){
+  const nav = document.getElementById('dictLetters');
+  nav.innerHTML = LETTER_ORDER.map(L => {
+    const has = (DICT[L] || []).length > 0;
+    const label = LETTER_LABEL[L] || L;
+    return has
+      ? `<a href="#letter-${L}" data-letter="${L}">${label}</a>`
+      : `<a class="empty" title="אין מילים באות זו">${label}</a>`;
+  }).join('');
+}
+
+function renderAll(){
+  const container = document.getElementById('dictContent');
+  document.getElementById('noResults').style.display = 'none';
+  container.style.display = '';
+  container.innerHTML = LETTER_ORDER.filter(L => (DICT[L]||[]).length).map(L => {
+    const entries = DICT[L];
+    const label = LETTER_LABEL[L] || L;
+    const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/^[¡¿"'(]+/, '');
+    const sorted = entries.slice().sort((a,b) => norm(a[0]).localeCompare(norm(b[0]), 'es'));
+    return `
+      <div class="dict-letter-section" id="letter-${L}">
+        <h2>${label.toUpperCase()}${label.length===1?` <span class="lower" style="font-family:'Playfair Display',serif;color:var(--ink-mute);font-style:italic">${label}</span>`:''}
+          <span class="count">${entries.length} מילים</span>
+        </h2>
+        <div class="dict-entries">
+          ${sorted.map(([es,he]) => `
+            <div class="dict-entry" data-es="${es.toLowerCase()}" data-he="${he}">
+              <span class="es">${es}</span>
+              <span class="he">${he}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderSearch(q){
+  const container = document.getElementById('dictContent');
+  const noResults = document.getElementById('noResults');
+  const ql = q.toLowerCase().trim();
+  if(!ql){ renderAll(); return; }
+
+  // Flatten and filter
+  const hits = [];
+  for(const L of LETTER_ORDER){
+    for(const [es, he] of (DICT[L]||[])){
+      if(es.toLowerCase().includes(ql) || he.includes(q.trim())){
+        hits.push([es, he]);
+      }
+    }
+  }
+  if(!hits.length){
+    container.style.display = 'none';
+    noResults.style.display = 'block';
+    return;
+  }
+  noResults.style.display = 'none';
+  container.style.display = '';
+  container.innerHTML = `
+    <div class="dict-letter-section">
+      <h2>תוצאות חיפוש <span class="count">${hits.length} מילים</span></h2>
+      <div class="dict-entries">
+        ${hits.map(([es,he]) => `
+          <div class="dict-entry">
+            <span class="es">${highlight(es, ql)}</span>
+            <span class="he">${highlight(he, q.trim())}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function highlight(text, q){
+  if(!q) return text;
+  const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&') + ')', 'gi');
+  return text.replace(re, '<mark style="background:rgba(244,185,66,.4);color:inherit;padding:0 .15rem;border-radius:3px">$1</mark>');
+}
+
+let searchTimer;
+document.getElementById('dictSearch').addEventListener('input', e => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => renderSearch(e.target.value), 120);
+});
+
+load();
+</script>
+</body>
+</html>

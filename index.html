@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ספרדית למתחילים — לומדים ספרדית בעברית</title>
+<meta name="description" content="קורס ספרדית למתחילים בעברית: 15 שיעורים מובנים, אלפבית, מילון דו-לשוני, מבחנים ופתרונות. ¡Vamos!">
+<link rel="icon" type="image/webp" href="img/Spanish%20for%20beginners-logo.webp">
+<link rel="apple-touch-icon" href="img/Spanish%20for%20beginners-logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+/* Landing-page-only styles */
+.hero{
+  position:relative;overflow:hidden;
+  padding:5rem 0 6rem;
+  background:
+    radial-gradient(1100px 500px at 90% -10%, rgba(244,185,66,.22), transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, rgba(229,124,92,.12), transparent 55%),
+    linear-gradient(180deg, var(--bg-deep) 0%, var(--bg) 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero h1{font-weight:900;font-size:clamp(2.2rem, 5vw, 4rem);line-height:1.05;margin:0 0 1rem;letter-spacing:-.02em;color:#fff}
+.hero h1 .accent{color:var(--gold);font-family:'Playfair Display',serif;font-style:italic;font-weight:700;display:inline-block}
+.hero p.lead{font-size:1.15rem;color:var(--ink-soft);margin:0 0 2rem;max-width:52ch}
+.hero-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:2rem}
+.hero-visual{position:relative;height:480px}
+.hv-card{position:absolute;background:var(--bg-3);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.4rem;box-shadow:var(--shadow-lg);transition:transform .4s}
+.hv-card .es-word{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;color:var(--gold);font-size:1.7rem;line-height:1}
+.hv-card .he{margin-top:.35rem;color:#fff;font-size:1.1rem}
+.hv-card .tag{display:inline-block;font-size:.7rem;font-weight:700;padding:.2rem .55rem;border-radius:999px;background:rgba(244,185,66,.18);color:var(--gold);margin-bottom:.5rem;letter-spacing:.05em}
+.hv-1{top:6%;right:2%;animation:float 6s ease-in-out infinite}
+.hv-2{top:38%;right:38%;animation:float 7s ease-in-out infinite .8s}
+.hv-3{top:64%;right:5%;animation:float 8s ease-in-out infinite .4s}
+.hv-4{top:18%;right:55%;animation:float 7.5s ease-in-out infinite 1.2s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hv-sun{position:absolute;top:-40px;left:-40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(244,185,66,.5) 0%,rgba(244,185,66,0) 70%);filter:blur(10px);z-index:-1}
+
+.courses{background:var(--bg-deep);position:relative}
+.courses::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 10% 0%, rgba(244,185,66,.06), transparent 60%);pointer-events:none}
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;position:relative}
+.course-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:2rem;transition:transform .25s, box-shadow .25s, border-color .2s;position:relative;overflow:hidden}
+.course-card::after{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--gold),var(--red))}
+.course-card.level-2::after{background:linear-gradient(90deg,var(--gold),var(--terracotta))}
+.course-card.level-3::after{background:linear-gradient(90deg,var(--terracotta),var(--olive))}
+.course-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--gold)}
+.course-card .level{font-family:'Playfair Display',serif;font-style:italic;font-size:3.5rem;font-weight:700;color:rgba(244,185,66,.25);line-height:1;margin-bottom:1rem}
+.course-card h3{font-size:1.35rem;margin:0 0 .35rem;font-weight:700;color:#fff}
+.course-card .sub{color:var(--ink-soft);font-size:.95rem;margin-bottom:1.25rem}
+.course-card ul{list-style:none;padding:0;margin:0 0 1.5rem}
+.course-card ul li{border-bottom:1px dashed var(--line)}
+.course-card ul li:last-child{border-bottom:0}
+.course-card ul li a{display:flex;justify-content:space-between;align-items:center;padding:.6rem .6rem;font-size:.95rem;color:var(--ink-soft);border-radius:8px;margin:0 -.6rem;transition:background .2s, color .2s, padding .2s}
+.course-card ul li a:hover{background:var(--bg-3);color:var(--gold);padding-inline-start:1rem}
+.course-card ul li a:hover .num{background:var(--gold);color:var(--bg-deep)}
+.course-card ul li .num{background:var(--bg-3);color:var(--ink-soft);font-size:.75rem;font-weight:700;padding:.15rem .55rem;border-radius:999px;transition:background .2s, color .2s}
+.course-card .start{display:inline-flex;align-items:center;gap:.4rem;color:var(--gold);font-weight:600;font-size:.95rem;transition:gap .2s}
+.course-card:hover .start{gap:.7rem}
+
+.tools{background:linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%)}
+.tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.tool{background:var(--card);border-radius:var(--radius);padding:1.75rem 1.5rem;text-align:start;border:1px solid var(--line);transition:transform .2s, box-shadow .2s, border-color .2s;cursor:pointer;display:block}
+.tool:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--gold)}
+.tool .icon{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:1.6rem;margin-bottom:1rem;background:linear-gradient(135deg,var(--gold),var(--red));color:var(--bg-deep);font-weight:700}
+.tool.t2 .icon{background:linear-gradient(135deg,var(--gold),var(--terracotta))}
+.tool.t3 .icon{background:linear-gradient(135deg,var(--olive),var(--gold))}
+.tool.t4 .icon{background:linear-gradient(135deg,var(--terracotta),var(--gold))}
+.tool h4{margin:0 0 .35rem;font-size:1.15rem;font-weight:700;color:#fff}
+.tool p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+.words{background:var(--bg-deep);color:#fff;position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.words::before{content:"¡Hola!";position:absolute;top:-30px;left:-20px;font-family:'Playfair Display',serif;font-style:italic;font-size:14rem;color:rgba(244,185,66,.06);font-weight:700;pointer-events:none}
+.words .section-head h2{color:#fff}
+.words .section-head p{color:rgba(255,255,255,.7)}
+.words .section-head .eyebrow{background:rgba(244,185,66,.18);color:var(--gold)}
+.word-carousel{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem}
+.word-tile{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:1.2rem;transition:transform .2s, background .2s, border-color .2s}
+.word-tile:hover{transform:translateY(-3px);background:var(--bg-3);border-color:var(--gold)}
+.word-tile .es-word{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;color:var(--gold);font-size:1.4rem}
+.word-tile .he{color:rgba(255,255,255,.85);margin-top:.25rem}
+.words-cta{text-align:center;margin-top:2.5rem}
+
+.why-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:center}
+.why-grid .image-block{aspect-ratio:4/5;border-radius:var(--radius);background:linear-gradient(135deg, rgba(63,91,117,.85), rgba(244,185,66,.6)),radial-gradient(circle at 30% 30%, rgba(255,255,255,.2), transparent 50%);position:relative;overflow:hidden;box-shadow:var(--shadow-lg);display:grid;place-items:center;border:1px solid var(--line)}
+.why-grid .image-block::after{content:"¡Vamos!";font-family:'Playfair Display',serif;font-style:italic;font-weight:700;color:#fff;font-size:5rem;letter-spacing:-.02em;text-shadow:0 8px 24px rgba(0,0,0,.4)}
+.why-grid h2{font-size:clamp(1.8rem, 3vw, 2.4rem);margin:0 0 1rem;font-weight:800;color:#fff}
+.why-grid > .text > p{color:var(--ink-soft);font-size:1.05rem;margin:0 0 1.5rem;line-height:1.8}
+.feature-list{display:grid;gap:1rem;margin-top:1.5rem}
+.feature-list .item{display:flex;gap:1rem;align-items:flex-start}
+.feature-list .item .check{flex:0 0 36px;width:36px;height:36px;border-radius:10px;background:rgba(244,185,66,.18);color:var(--gold);display:grid;place-items:center;font-weight:700;font-size:1.1rem}
+.feature-list .item h4{margin:0 0 .15rem;font-size:1.05rem;font-weight:700;color:#fff}
+.feature-list .item p{margin:0;font-size:.95rem;color:var(--ink-soft)}
+
+.cta{background:linear-gradient(135deg, var(--gold) 0%, var(--terracotta) 100%);color:var(--bg-deep);position:relative;overflow:hidden}
+.cta::before,.cta::after{content:"";position:absolute;border-radius:50%}
+.cta::before{width:400px;height:400px;top:-150px;left:-150px;background:radial-gradient(circle, rgba(255,255,255,.3), transparent 70%)}
+.cta::after{width:500px;height:500px;bottom:-200px;right:-100px;background:radial-gradient(circle, rgba(51,73,95,.18), transparent 70%)}
+.cta-inner{position:relative;text-align:center;padding:2rem 0}
+.cta h2{font-size:clamp(2rem, 4vw, 3rem);margin:0 0 1rem;font-weight:800;color:var(--bg-deep)}
+.cta p{font-size:1.15rem;max-width:50ch;margin:0 auto 2rem;color:rgba(51,73,95,.9)}
+.cta .es{color:var(--bg-deep);font-style:italic}
+
+@media (max-width: 960px){
+  .hero{padding:3rem 0 4rem}
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-visual{height:380px;order:-1}
+  .course-grid{grid-template-columns:1fr}
+  .tools-grid{grid-template-columns:repeat(2,1fr)}
+  .word-carousel{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:1fr;gap:2rem}
+}
+@media (max-width: 480px){
+  .tools-grid,.word-carousel{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="site-topbar"></div>
+<div id="site-header"></div>
+
+<main>
+
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <h1>
+        שלום <span class="accent">¡Amigos!</span><br>
+        הגעתם לאתר הראשון בעברית המלמד ספרדית
+      </h1>
+      <p class="lead">
+        השפה הספרדית היא כיום בין השפות המדוברות ביותר בעולם.
+        ספרדית היא השפה הרשמית ב-20 מדינות, רובן במרכז ובדרום אמריקה
+        (ספרד היא המדינה היחידה באירופה הדוברת ספרדית).
+      </p>
+      <div class="hero-actions">
+        <a href="alfabeto.html" class="btn btn-primary">
+          להתחיל מהאלפבית
+        </a>
+        <a href="lesson1.html" class="btn btn-ghost">לשיעור הראשון</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hv-sun"></div>
+      <div class="hv-card hv-1"><span class="tag">ברכות</span><div class="es-word">¡Hola!</div><div class="he">שלום!</div></div>
+      <div class="hv-card hv-2"><span class="tag">צבעים</span><div class="es-word">Amarillo</div><div class="he">צהוב</div></div>
+      <div class="hv-card hv-3"><span class="tag">פעלים</span><div class="es-word">Bailar</div><div class="he">לרקוד</div></div>
+      <div class="hv-card hv-4"><span class="tag">מספרים</span><div class="es-word">Diez</div><div class="he">עשר</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="why-grid">
+      <div class="text">
+        <span class="eyebrow" style="display:inline-block;background:rgba(244,185,66,.18);color:var(--gold);font-weight:700;font-size:.78rem;letter-spacing:.12em;padding:.35rem .9rem;border-radius:999px;margin-bottom:1rem;text-transform:uppercase">על האתר</span>
+        <h2>מקווה שתיהנו.</h2>
+        <p>
+          במהלך השנה האחרונה למדתי במסגרת בית הספר ספרדית למתחילים,
+          ובאתר זה אנסה להעביר את הידע שלי אליכם, הגולשים.
+          באתר תוכלו ללמוד ספרדית בסיסית — מלימוד האלפבית הספרדי,
+          דרך חוקי דקדוק, ועד לאוצר מילים בסיסי.
+        </p>
+        <p>
+          את השיעורים באתר ביססתי על-פי ספר הספרדית שממנו למדתי,
+          <span class="es" style="color:var(--gold);font-weight:600">¡Bravo!</span> —
+          ספר המיועד ללימוד השפה הספרדית למתחילים.
+        </p>
+        <div class="feature-list">
+          <div class="item"><div class="check">✓</div><div><h4>לרציניים בלבד</h4><p>למי שבאמת מעוניינים ללמוד את השפה ומוכנים להשקיע מזמנם.</p></div></div>
+          <div class="item"><div class="check">✓</div><div><h4>ללמוד לפי הסדר</h4><p>להתחיל באלפבית, להמשיך לשיעורים, ולסיים בכל קבוצה במבחן מקיף.</p></div></div>
+          <div class="item"><div class="check">✓</div><div><h4>תרגילים על דף נפרד</h4><p>בצעו את התרגילים במחברת ובדקו עם הפתרונות שבאתר.</p></div></div>
+        </div>
+        <p style="margin-top:1.5rem;font-size:.95rem;color:var(--ink-mute);font-style:italic">
+          מכיוון שהידע שלי בשפה מוגבל, ייתכנו טעויות מסוימות. אשמח לקבל
+          <a href="contact.html" style="color:var(--gold);font-weight:600">תיקונים והצעות</a>.<br>
+          — מנהל האתר
+        </p>
+      </div>
+      <div class="image-block" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<section class="courses" id="courses">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">השיעורים</span>
+      <h2>15 שיעורים, 3 רמות</h2>
+      <p>הדרך הטובה ביותר ללמוד היא להתקדם לפי סדר השיעורים. כשתסיימו את הקבוצה — גשו למבחן המקיף.</p>
+    </div>
+    <div class="course-grid">
+      <article class="course-card level-1">
+        <div class="level">I</div>
+        <h3>יסודות</h3>
+        <p class="sub">Lección 1 – 5 · רמת מתחילים</p>
+        <ul>
+          <li><a href="lesson1.html"><span>Lección uno</span><span class="num">1</span></a></li>
+          <li><a href="lesson2.html"><span>Lección dos</span><span class="num">2</span></a></li>
+          <li><a href="lesson3.html"><span>Lección tres</span><span class="num">3</span></a></li>
+          <li><a href="lesson4.html"><span>Lección cuatro</span><span class="num">4</span></a></li>
+          <li><a href="lesson5.html"><span>Lección cinco</span><span class="num">5</span></a></li>
+          <li><a href="examen1.html"><span>Examen 1–5</span><span class="num">✦</span></a></li>
+        </ul>
+        <a class="start" href="lesson1.html">להתחלת השיעור הראשון</a>
+      </article>
+
+      <article class="course-card level-2">
+        <div class="level">II</div>
+        <h3>התקדמות</h3>
+        <p class="sub">Lección 6 – 10 · בניית אוצר מילים</p>
+        <ul>
+          <li><a href="lesson6.html"><span>Lección seis</span><span class="num">6</span></a></li>
+          <li><a href="lesson7.html"><span>Lección siete</span><span class="num">7</span></a></li>
+          <li><a href="lesson8.html"><span>Lección ocho</span><span class="num">8</span></a></li>
+          <li><a href="lesson9.html"><span>Lección nueve</span><span class="num">9</span></a></li>
+          <li><a href="lesson10.html"><span>Lección diez</span><span class="num">10</span></a></li>
+          <li><a href="examen6.html"><span>Examen 6–10</span><span class="num">✦</span></a></li>
+        </ul>
+        <a class="start" href="lesson6.html">להתחלת השיעור השישי</a>
+      </article>
+
+      <article class="course-card level-3">
+        <div class="level">III</div>
+        <h3>שליטה</h3>
+        <p class="sub">Lección 11 – 15 · משפטים שלמים</p>
+        <ul>
+          <li><a href="lesson11.html"><span>Lección once</span><span class="num">11</span></a></li>
+          <li><a href="lesson12.html"><span>Lección doce</span><span class="num">12</span></a></li>
+          <li><a href="lesson13.html"><span>Lección trece</span><span class="num">13</span></a></li>
+          <li><a href="lesson14.html"><span>Lección catorce</span><span class="num">14</span></a></li>
+          <li><a href="lesson15.html"><span>Lección quince</span><span class="num">15</span></a></li>
+          <li><a href="examen11.html"><span>Examen 11–15</span><span class="num">✦</span></a></li>
+        </ul>
+        <a class="start" href="lesson11.html">להתחלת השיעור האחד-עשר</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="tools" id="tools">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">כלי עזר</span>
+      <h2>הכלים שילוו אתכם בדרך</h2>
+      <p>גישה מהירה לאלפבית, למילון, לפתרונות המבחנים וליצירת קשר.</p>
+    </div>
+    <div class="tools-grid">
+      <a class="tool" href="alfabeto.html"><div class="icon">Aa</div><h4>אלפבית</h4><p>30 האותיות בספרדית כולל הגייה ודוגמאות.</p></a>
+      <a class="tool t2" href="dictionary.html"><div class="icon">📖</div><h4>מילון</h4><p>1,200+ מילים נפוצות, ספרדית ⇄ עברית.</p></a>
+      <a class="tool t3" href="solutions.html"><div class="icon">✓</div><h4>פתרונות</h4><p>פתרונות מלאים לכל המבחנים בקורס.</p></a>
+      <a class="tool t4" href="contact.html"><div class="icon">✉</div><h4>יצירת קשר</h4><p>שאלות, הצעות ושיתופי פעולה.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="words" id="words">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Vocabulario</span>
+      <h2>הטעימה — אוצר מילים</h2>
+      <p>שמינייה אקראית מהמילון. רעננו את העמוד למילים חדשות.</p>
+    </div>
+    <div class="word-carousel" id="wordCarousel"></div>
+    <div class="words-cta"><a href="dictionary.html" class="btn btn-gold">למילון המלא</a></div>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <div class="container cta-inner">
+    <h2>מוכנים להתחיל? <span class="es">¡Vamos!</span></h2>
+    <p>פתחו את האלפבית, או שלחו לי הודעה אם יש שאלה, תיקון או הצעה.</p>
+    <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap">
+      <a href="alfabeto.html" class="btn" style="background:var(--bg-deep);color:#fff">להתחלת הלימוד</a>
+      <a href="contact.html" class="btn" style="background:transparent;border:1.5px solid var(--bg-deep);color:var(--bg-deep)">
+        <span>יצירת קשר</span>
+        <svg class="plane-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21.5 2.5L2 11l7.5 2.5L12 21l9.5-18.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M9.5 13.5L21.5 2.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/site.js"></script>
+<script>
+SfaraditSite.mount({ active: 'home' });
+
+const carousel = document.getElementById('wordCarousel');
+const picks = SfaraditSite.VOCAB_QOD.slice().sort(()=>Math.random()-.5).slice(0,8);
+carousel.innerHTML = picks.map(([es,he]) => `
+  <div class="word-tile">
+    <div class="es-word">${es}</div>
+    <div class="he">${he}</div>
+  </div>`).join('');
+</script>
+</body>
+</html>

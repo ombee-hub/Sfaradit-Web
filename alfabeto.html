@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>האלפבית הספרדי · ספרדית למתחילים</title>
+<meta name="description" content="האלפבית הספרדי המלא: 30 אותיות (כולל ch, ll, ñ, rr), עם דוגמאות הגייה בעברית לכל אות.">
+<link rel="icon" type="image/webp" href="img/Spanish%20for%20beginners-logo.webp">
+<link rel="apple-touch-icon" href="img/Spanish%20for%20beginners-logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<div id="site-topbar"></div>
+<div id="site-header"></div>
+
+<main>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs">
+      <a href="index.html">בית</a> · אלפבית
+    </div>
+    <h1><span class="es">El Alfabeto</span> — האלפבית הספרדי</h1>
+    <p class="lead">
+      באלפבית הספרדי 30 אותיות: 26 מהאלפבית האנגלי, ובנוסף ארבע אותיות מיוחדות —
+      <span class="es" style="color:var(--red);font-weight:600">ch, ll, ñ, rr</span>.
+      ספרדית היא שפה קלה לקריאה — כל מילה נשמעת בדיוק כפי שאייתו אותה.
+    </p>
+  </div>
+</section>
+
+<section style="padding-top:1rem">
+  <div class="container">
+    <div class="alpha-grid" id="alphaGrid"></div>
+
+    <div class="card" style="margin-top:3rem;padding:1.75rem 2rem;border-right:4px solid var(--gold)">
+      <h3 style="margin:0 0 .75rem;font-weight:700">סימני הדגשה</h3>
+      <p style="margin:0;color:var(--ink-soft)">
+        על חלק מאותיות התנועה מופיעים קווים אלכסוניים, הנראים כמו פסיקים
+        (<span class="es" style="color:var(--red);font-weight:600">áéíóú</span>).
+        קווים אלו הם סימני הדגשה (<span class="es">accent marks</span>) — הם נותנים דגש על האות כשהוגים אותה.
+      </p>
+    </div>
+
+    <div class="card" style="margin-top:1rem;padding:1.75rem 2rem;border-right:4px solid var(--teal)">
+      <h3 style="margin:0 0 .75rem;font-weight:700">הערה על הגוונים</h3>
+      <p style="margin:0;color:var(--ink-soft)">
+        הספרדית באתר היא ספרדית-מקסיקנית, והיא נבדלת מספרדית המדוברת בארצות אחרות.
+        בארגנטינה, לדוגמה, הוגים את האות <span class="es" style="color:var(--red);font-weight:600">ll</span>
+        כפי שהוגים את האות ז' בעברית.
+      </p>
+    </div>
+
+    <div style="display:flex;gap:1rem;justify-content:center;margin-top:3rem;flex-wrap:wrap">
+      <a href="lesson1.html" class="btn btn-primary">המשך לשיעור הראשון</a>
+      <a href="dictionary.html" class="btn btn-ghost">למילון</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/site.js"></script>
+<script>
+SfaraditSite.mount({ active: 'alfabeto' });
+
+const LETTERS = [
+  ['A','a','a','אָה','Arturo','ארטורו'],
+  ['B','b','be','בֶּה','Benito','בניטו'],
+  ['C','c','ce','סֶה','Carlos','קארלוס'],
+  ['Ch','ch','che',"צֶ'ה",'Pancho',"פאנצ'ו"],
+  ['D','d','de',"דֶּה",'Daniel',"דניאל"],
+  ['E','e','e','אֶה','Ernesto','ארנסטו'],
+  ['F','f','efe','אֶפֵה','Francisco','פרנסיסקו'],
+  ['G','g','ge','הֶא','Gerardo','הרארדו'],
+  ['H','h','hache',"אָצֶ'ה",'Horacio','אוראסיו'],
+  ['I','i','i','אִי','Ignacio','איגנאסיו'],
+  ['J','j','jota','חוטָה','Juan','חואן'],
+  ['K','k','ka','קָא','Karl','קארל'],
+  ['L','l','ele','אֶלֵה','Lorenzo','לורנסו'],
+  ['Ll','ll','elle','אֶיֵיה','Guillermo','גיירמו'],
+  ['M','m','eme','אֶמֵה','Miguel','מיגֵל'],
+  ['N','n','ene','אֶנֵה','Narciso','נארסיסו'],
+  ['Ñ','ñ','eñe','אֶנְיֵיה','Íñigo','אינייגו'],
+  ['O','o','o','אֹו','Óscar','אוסקר'],
+  ['P','p','pe','פֶּה','Pedro','פדרו'],
+  ['Q','q','cu','קוּ','Quintín','קינטין'],
+  ['R','r','ere','אֶרֵה','Mario','מאריו'],
+  ['Rr','rr','erre','אֶרֵּרה','Curro','קוּרּו'],
+  ['S','s','ese','אֶסֵה','Sergio','סרהיו'],
+  ['T','t','te','טֶה','Tomás','תומאס'],
+  ['U','u','u','אוּ','Ulises','אוליסס'],
+  ['V','v','ve','וֶוה','Vicente','ויסנטה'],
+  ['W','w','doble u','דֹובְלֵה אוּ','Walter','וולטר'],
+  ['X','x','equis','אֶקִיס','Xavier','הווייר'],
+  ['Y','y','i griega','אִי גְריֵיגַה','Pelayo','פלאיו'],
+  ['Z','z','zeta','סֶטָה','Zacarías','סכאריאס'],
+];
+
+document.getElementById('alphaGrid').innerHTML = LETTERS.map(([U,L,nm,pr,exU,exHe]) => `
+  <div class="alpha-card">
+    <div class="letter">${U}<span class="lower">${L}</span></div>
+    <div class="name">${nm}</div>
+    <div class="pronun">${pr}</div>
+    <div class="example">
+      <div><span class="word">${exU}</span></div>
+      <div>${exHe}</div>
+    </div>
+  </div>
+`).join('');
+</script>
+</body>
+</html>

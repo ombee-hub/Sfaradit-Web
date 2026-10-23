@@ -1,0 +1,14 @@
+# Local Claude preview server config
+.claude/
+
+# Node deps (none in repo, but just in case)
+node_modules/
+package-lock.json
+
+# Editor/OS metadata
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

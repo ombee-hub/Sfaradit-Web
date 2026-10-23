@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>יצירת קשר · ספרדית למתחילים</title>
+<meta name="description" content="יש לכם תגובות, הצעות לשיפורים, או רוצים לפרסם באתר? צרו קשר. נשמח לשמוע ¡Hola!">
+<link rel="icon" type="image/webp" href="img/Spanish%20for%20beginners-logo.webp">
+<link rel="apple-touch-icon" href="img/Spanish%20for%20beginners-logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<div id="site-topbar"></div>
+<div id="site-header"></div>
+
+<main>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs">
+      <a href="index.html">בית</a> · יצירת קשר
+    </div>
+    <h1>בואו נדבר — <span class="es">¡Hablemos!</span></h1>
+    <p class="lead">
+      יש לכם תגובות על האתר, מצאתם טעות, רוצים להציע שיפור או לפרסם באתר?
+      אשמח לשמוע — שלחו הודעה ואחזור אליכם.
+    </p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="container">
+    <div class="contact-grid">
+
+      <div class="contact-form">
+        <h2>שלח/י הודעה</h2>
+        <p class="sub">כל השדות עם <span style="color:var(--red)">*</span> הם חובה.</p>
+
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="field" id="f-name">
+              <label for="name">שם מלא <span style="color:var(--red)">*</span></label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+              <div class="err-msg">נא להזין שם</div>
+            </div>
+            <div class="field" id="f-email">
+              <label for="email">אימייל <span style="color:var(--red)">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" placeholder="name@example.com" required>
+              <div class="err-msg">נא להזין כתובת אימייל תקינה</div>
+            </div>
+          </div>
+
+          <div class="field" id="f-topic">
+            <label for="topic">נושא הפנייה</label>
+            <select id="topic" name="topic">
+              <option value="general">כללי / תגובה</option>
+              <option value="correction">תיקון / טעות באתר</option>
+              <option value="suggestion">הצעה לשיפור</option>
+              <option value="content">בקשת תוכן חדש</option>
+              <option value="advertise">פרסום באתר</option>
+              <option value="other">אחר</option>
+            </select>
+          </div>
+
+          <div class="field" id="f-subject">
+            <label for="subject">כותרת ההודעה</label>
+            <input type="text" id="subject" name="subject" placeholder="למשל: טעות בשיעור 3">
+          </div>
+
+          <div class="field" id="f-message">
+            <label for="message">הודעה <span style="color:var(--red)">*</span></label>
+            <textarea id="message" name="message" placeholder="כתבו כאן את ההודעה..." required></textarea>
+            <div class="hint">10 תווים לפחות</div>
+            <div class="err-msg">נא לכתוב הודעה (10 תווים לפחות)</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="submitBtn">
+            <span>שלח/י הודעה</span>
+            <svg class="plane-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21.5 2.5L2 11l7.5 2.5L12 21l9.5-18.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M9.5 13.5L21.5 2.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </form>
+
+        <div class="form-success" id="formSuccess">
+          <div class="icon">✓</div>
+          <h3 style="margin:.25rem 0;font-size:1.2rem">ההודעה נשלחה!</h3>
+          <p style="margin:0">תודה — אחזור אליכם בהקדם. <span class="es">¡Gracias!</span></p>
+        </div>
+      </div>
+
+      <div class="contact-info">
+        <div class="card">
+          <h3><span class="ico">✉</span> אימייל</h3>
+          <p>
+            <a href="mailto:sfaradit@hotmail.com?subject=www.sfaradit.com">sfaradit@hotmail.com</a><br>
+            הדרך הקלאסית — אם הטופס לא עובד עבורכם.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3><span class="ico">💡</span> רעיון לאתר?</h3>
+          <p>
+            רוצים לראות שיעור חדש, נושא חדש, תרגיל מסוים? שלחו פרטים ונשקול להוסיף.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3><span class="ico">🐞</span> מצאתם תקלה?</h3>
+          <p>
+            אם נתקלתם בטעות הקלדה, קישור שבור או בעיה בעמוד — ציינו בהודעה
+            את שם השיעור או העמוד המדויק ונתקן.
+          </p>
+        </div>
+
+        <div class="card" style="background:linear-gradient(135deg,var(--red),var(--terracotta));color:#fff;border-color:transparent">
+          <h3 style="color:#fff"><span class="ico" style="background:rgba(255,255,255,.2);color:#fff">¡!</span> לפני שאתם שולחים</h3>
+          <p style="color:rgba(255,255,255,.9)">
+            בדקו אם השאלה לא נענית כבר ב<a href="solutions.html" style="color:#fff;text-decoration:underline">פתרונות לתרגילים</a>
+            או ב<a href="dictionary.html" style="color:#fff;text-decoration:underline">מילון</a>.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/site.js"></script>
+<script>
+SfaraditSite.mount({ active: 'contact' });
+
+(function(){
+  const form = document.getElementById('contactForm');
+  const success = document.getElementById('formSuccess');
+
+  const fields = {
+    name: { el: document.getElementById('name'), wrap: document.getElementById('f-name'),
+      validate: v => v.trim().length >= 2 },
+    email: { el: document.getElementById('email'), wrap: document.getElementById('f-email'),
+      validate: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
+    message: { el: document.getElementById('message'), wrap: document.getElementById('f-message'),
+      validate: v => v.trim().length >= 10 },
+  };
+
+  function check(key){
+    const f = fields[key];
+    const ok = f.validate(f.el.value);
+    f.wrap.classList.toggle('error', !ok);
+    return ok;
+  }
+
+  Object.keys(fields).forEach(k => {
+    fields[k].el.addEventListener('blur', () => check(k));
+    fields[k].el.addEventListener('input', () => {
+      if(fields[k].wrap.classList.contains('error')) check(k);
+    });
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const allOk = Object.keys(fields).map(check).every(Boolean);
+    if(!allOk){
+      const firstErr = form.querySelector('.field.error input, .field.error textarea');
+      if(firstErr) firstErr.focus();
+      return;
+    }
+
+    // Build a mailto fallback (works even without backend)
+    const name = fields.name.el.value.trim();
+    const email = fields.email.el.value.trim();
+    const topic = document.getElementById('topic').value;
+    const subjectField = document.getElementById('subject').value.trim();
+    const message = fields.message.el.value.trim();
+    const topicMap = {
+      general: 'כללי', correction: 'תיקון', suggestion: 'הצעה',
+      content: 'בקשת תוכן', advertise: 'פרסום', other: 'אחר'
+    };
+    const subject = `[${topicMap[topic] || topic}] ${subjectField || 'פנייה מהאתר'}`;
+    const body = `שם: ${name}\nאימייל: ${email}\nנושא: ${topicMap[topic]}\n\n${message}`;
+    const mailto = `mailto:sfaradit@hotmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    // Show success state + open mail client
+    form.style.display = 'none';
+    success.classList.add('show');
+    success.scrollIntoView({behavior:'smooth', block:'center'});
+
+    // Try to open the user's mail client as a fallback
+    setTimeout(() => { window.location.href = mailto; }, 600);
+  });
+})();
+</script>
+</body>
+</html>
