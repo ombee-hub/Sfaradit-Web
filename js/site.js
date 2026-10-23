@@ -220,7 +220,7 @@ function mountNavDrawer(){
 
 function loadA11y(prefix){
   const s = document.createElement('script');
-  s.src = `${prefix}assets/a11y.js`;
+  s.src = `${prefix}js/a11y.js`;
   s.dataset.prefix = prefix;
   document.body.appendChild(s);
 }
